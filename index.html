@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analítica de Créditos por País</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Librerías CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.8.3/dist/simple-statistics.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Analítica de Créditos por País</h1>
+    <p class="subtitle">Explora estadísticas, histogramas y comparaciones a partir de un JSON local.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Datos</h2>
+      <p id="loadStatus" class="muted small">Cargando datos (data/credits.json)…</p>
+    </section>
+
+    <section class="card">
+      <h2>2) Filtros (desde el JSON)</h2>
+      <div class="row">
+        <div class="grow">
+          <label class="label">País</label>
+          <select id="countrySelect"></select>
+        </div>
+        <div>
+          <label class="label">Año</label>
+          <select id="yearSelect"></select>
+        </div>
+        <div>
+          <button id="btnFilter" class="btn" type="button">Aplicar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3) Estadísticas básicas</h2>
+      <p id="statsTitle" class="muted">Selecciona país y año para ver estadísticas.</p>
+      <div id="statsGrid" class="stats-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>4) Visualización</h2>
+      <div class="row">
+        <div class="grow">
+          <label class="label">Histograma (créditos)</label>
+          <canvas id="histChart" height="120"></canvas>
+        </div>
+        <div class="grow">
+          <label class="label">Dispersión (Año vs Créditos)</label>
+          <canvas id="scatterChart" height="120"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5) Comparación entre países o años</h2>
+      <div class="row">
+        <div class="grow">
+          <label class="label">País A</label>
+          <select id="cmpCountryA"></select>
+        </div>
+        <div class="grow">
+          <label class="label">País B</label>
+          <select id="cmpCountryB"></select>
+        </div>
+        <div>
+          <label class="label">Año</label>
+          <select id="cmpYearSelect"></select>
+        </div>
+        <div>
+          <button id="btnCompare" class="btn" type="button">Comparar</button>
+        </div>
+      </div>
+      <canvas id="compareChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>6) Exportar</h2>
+      <div class="row">
+        <button id="btnExportCSV" class="btn secondary" type="button">Exportar filtro (CSV)</button>
+        <button id="btnExportPNG" class="btn secondary" type="button">Exportar gráficos (PNG)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container muted small">
+    © Proyecto de Analítica de Datos - 2025
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
